@@ -1,47 +1,5 @@
-# Dependencies
 node_modules/
-yarn.lock
-
-# Environment variables
-
-# Logs
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# OS files
-.DS_Store
-Thumbs.db
-
-# IDE
-.idea/
-*.swp
-*.swo
-*~
-
-# Uploads
-public/uploads/*
-!public/uploads/.gitkeep
-
-# Prisma
-prisma/migrations/
-
-# Build
-dist/
-build/
-
-# Testing
-coverage/
-.nyc_output/
-
-# Temporary files
-tmp/
-temp/
-
-# Database backups (contain live customer data)
-backups/
-branch_structure.json
-
-config.bat
+.env
+.env.local
+.env.development
+.env.production

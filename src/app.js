@@ -37,7 +37,7 @@ app.use(cors(corsOptions));
 app.options("*", cors(corsOptions));
 // limit the size of the request body to 10mb
 
-// Add CORS middleware
+// Add CORS middlewareaa
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true, limit: "10mb" }));
 

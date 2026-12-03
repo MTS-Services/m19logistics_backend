@@ -5,6 +5,7 @@ const auditController = require("../controllers/auditController");
 const authenticate = require("../middleware/authenticate");
 const authorize = require("../middleware/authorize");
 const validate = require("../middleware/validate");
+const { jobExtraFieldValidators } = require("../utils/deliveryFields");
 
 const router = express.Router();
 
@@ -15,7 +16,7 @@ router.get("/stats", authorize("CUSTOMER"), deliveryController.getStats);
 
 router.post(
   "/",
-  authorize("CUSTOMER"),
+  authorize("CUSTOMER", "ADMIN", "MANAGER"),
   [
     body("spoNumber").trim().notEmpty().withMessage("SPO number is required"),
     body("deliveryDate")
@@ -44,6 +45,7 @@ router.post(
       .notEmpty()
       .withMessage("Requested by field is required"),
     body("specialInstructions").optional().trim(),
+    ...jobExtraFieldValidators,
     validate,
   ],
   deliveryController.createDelivery,
@@ -51,7 +53,7 @@ router.post(
 
 router.get(
   "/",
-  authorize("CUSTOMER"),
+  authorize("CUSTOMER", "ADMIN", "MANAGER"),
   [
     query("status")
       .optional()
@@ -63,7 +65,11 @@ router.get(
   deliveryController.getMyDeliveries,
 );
 
-router.get("/:id", authorize("CUSTOMER"), deliveryController.getDeliveryById);
+router.get(
+  "/:id",
+  authorize("CUSTOMER", "ADMIN", "MANAGER"),
+  deliveryController.getDeliveryById,
+);
 
 router.put(
   "/:id",
@@ -81,6 +87,7 @@ router.put(
     body("requestedBy").optional().trim(),
     body("customerPhone").optional().trim(),
     body("customerName").optional().trim(),
+    ...jobExtraFieldValidators,
     validate,
   ],
   deliveryController.updateDelivery,
