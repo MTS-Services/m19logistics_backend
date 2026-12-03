@@ -12,7 +12,7 @@ const server = app.listen(PORT, async () => {
   console.log(`📡 API Base URL: http://localhost:${PORT}/api`);
   console.log(`🏥 Health Check: http://localhost:${PORT}/api/health`);
 
-  // Initialize cron jobs
+  // Initialize cron jobsaa
   await cronService.initializeJobs();
   console.log("⏰ Cron jobs initialized");
 });
