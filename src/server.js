@@ -12,9 +12,12 @@ const server = app.listen(PORT, async () => {
   console.log(`📡 API Base URL: http://localhost:${PORT}/api`);
   console.log(`🏥 Health Check: http://localhost:${PORT}/api/health`);
 
-  // Initialize cron jobsaa
-  await cronService.initializeJobs();
-  console.log("⏰ Cron jobs initialized");
+  try {
+    await cronService.initializeJobs();
+    console.log("⏰ Cron jobs initialized");
+  } catch (error) {
+    console.error("Failed to initialize cron jobs:", error.message);
+  }
 });
 
 process.on("SIGTERM", () => {
